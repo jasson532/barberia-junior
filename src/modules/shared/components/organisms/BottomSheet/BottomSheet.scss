@@ -1,0 +1,128 @@
+@use 'styles/mixins' as *;
+
+.bj-sheet {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(5 5 8 / 68%);
+    backdrop-filter: blur(3px);
+    animation: bj-fade-in 180ms var(--bj-ease);
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--bj-shell-max);
+    max-height: 92dvh;
+    background: var(--bj-surface-gradient);
+    border: 1px solid var(--bj-border);
+    border-bottom: 0;
+    border-radius: var(--bj-radius-xl) var(--bj-radius-xl) 0 0;
+    box-shadow: var(--bj-shadow-lg);
+    outline: none;
+    animation: bj-sheet-up 260ms var(--bj-ease);
+  }
+
+  &__grabber {
+    width: 40px;
+    height: 4px;
+    margin: var(--bj-sp-3) auto 0;
+    background: var(--bj-border-strong);
+    border-radius: var(--bj-radius-pill);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bj-sp-3);
+    padding: var(--bj-sp-3) var(--bj-sp-5) 0;
+  }
+
+  &__title {
+    font-size: var(--bj-text-lg);
+    font-weight: 600;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    background: var(--bj-surface-gradient);
+    border-radius: 50%;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    transition:
+      background-color var(--bj-transition),
+      color var(--bj-transition);
+
+    @include focus-ring;
+
+    &:hover {
+      background: var(--bj-surface-raised);
+      color: var(--bj-text);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    padding: var(--bj-sp-4) var(--bj-sp-5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &__footer {
+    padding: var(--bj-sp-4) var(--bj-sp-5);
+    padding-bottom: calc(var(--bj-sp-5) + env(safe-area-inset-bottom));
+    background: var(--bj-ink);
+    border-top: 1px solid var(--bj-border);
+  }
+
+  @include tablet-up {
+    align-items: center;
+
+    &__panel {
+      max-height: 86dvh;
+      border-bottom: 1px solid var(--bj-border);
+      border-radius: var(--bj-radius-xl);
+    }
+
+    &__grabber {
+      display: none;
+    }
+  }
+}
+
+@keyframes bj-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bj-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

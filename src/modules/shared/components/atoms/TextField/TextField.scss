@@ -1,0 +1,79 @@
+@use 'styles/mixins' as *;
+
+.bj-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-2);
+
+  &__label {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-2);
+    padding: 0 var(--bj-sp-4);
+    border-radius: var(--bj-radius-md);
+    transition:
+      border-color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    /* Hundido: comunica que es un hueco donde se escribe, no una tarjeta. */
+    @include surface-sunken;
+
+    &:focus-within {
+      border-color: var(--bj-gold);
+      box-shadow:
+        inset 0 1px 3px rgb(0 0 0 / 30%),
+        0 0 0 3px var(--bj-gold-glow);
+    }
+  }
+
+  &__addon {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-md);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__input {
+    flex: 1;
+    width: 100%;
+    min-height: 54px;
+    padding: 0;
+    background: none;
+    border: 0;
+    /* 16px o mas evita el zoom automatico de iOS al enfocar. */
+    font-size: var(--bj-text-md);
+    outline: none;
+
+    &::placeholder {
+      color: var(--bj-text-faint);
+    }
+
+    &:disabled {
+      color: var(--bj-text-muted);
+      cursor: not-allowed;
+    }
+  }
+
+  &__message {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-xs);
+    line-height: 1.5;
+  }
+
+  &--error {
+    .bj-field__control {
+      border-color: var(--bj-danger);
+    }
+
+    .bj-field__message {
+      color: var(--bj-danger-text);
+    }
+  }
+}

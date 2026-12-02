@@ -1,0 +1,62 @@
+@use 'styles/mixins' as *;
+
+.bj-copy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--bj-sp-2);
+  background: var(--bj-surface-raised);
+  border: 1px solid var(--bj-border-strong);
+  border-radius: var(--bj-radius-pill);
+  color: var(--bj-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    border-color var(--bj-transition),
+    color var(--bj-transition),
+    background-color var(--bj-transition);
+
+  @include focus-ring;
+
+  &:hover {
+    border-color: var(--bj-gold);
+    color: var(--bj-gold);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &__icon svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+  }
+
+  &--sm {
+    min-height: 32px;
+    padding: 0 var(--bj-sp-3);
+    font-size: var(--bj-text-xs);
+  }
+
+  &--md {
+    min-height: 40px;
+    padding: 0 var(--bj-sp-4);
+    font-size: var(--bj-text-sm);
+  }
+
+  &--copied {
+    border-color: var(--bj-success);
+    color: var(--bj-success);
+
+    &:hover {
+      border-color: var(--bj-success);
+      color: var(--bj-success);
+    }
+  }
+
+  &--error {
+    border-color: var(--bj-red);
+    color: var(--bj-danger-text);
+  }
+}

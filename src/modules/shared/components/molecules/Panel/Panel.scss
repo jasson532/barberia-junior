@@ -1,0 +1,48 @@
+@use 'styles/mixins' as *;
+
+.bj-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-5);
+  padding: var(--bj-sp-6);
+
+  @include surface-card;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-3);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__heading {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--bj-text-lg);
+    font-weight: 600;
+  }
+
+  &__description {
+    margin-top: var(--bj-sp-1);
+    max-width: 54ch;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-2);
+    align-items: center;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+  }
+}

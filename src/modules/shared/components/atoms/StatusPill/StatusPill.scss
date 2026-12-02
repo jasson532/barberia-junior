@@ -1,0 +1,41 @@
+.bj-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bj-sp-2);
+  border-radius: var(--bj-radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentcolor;
+  }
+
+  &--sm {
+    padding: 2px var(--bj-sp-2);
+    font-size: var(--bj-text-2xs);
+  }
+
+  &--md {
+    padding: var(--bj-sp-1) var(--bj-sp-3);
+    font-size: var(--bj-text-xs);
+  }
+
+  &--registrada {
+    background: var(--bj-status-registrada-bg);
+    color: var(--bj-status-registrada);
+  }
+
+  &--atendida {
+    background: var(--bj-status-atendida-bg);
+    color: var(--bj-status-atendida);
+  }
+
+  &--cancelada {
+    background: var(--bj-status-cancelada-bg);
+    color: var(--bj-status-cancelada);
+  }
+}

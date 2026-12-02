@@ -1,0 +1,21 @@
+@use 'styles/mixins' as *;
+
+.bj-logo-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: var(--bj-radius-md);
+  transition:
+    opacity var(--bj-transition),
+    transform var(--bj-transition);
+
+  @include focus-ring;
+
+  /* Señal de que es pulsable, sin añadir un borde que compita con la marca. */
+  &:hover {
+    opacity: 0.82;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

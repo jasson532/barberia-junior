@@ -1,0 +1,137 @@
+@use 'styles/mixins' as *;
+
+.bj-admin-nav {
+  display: flex;
+
+  &__item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    color: var(--bj-text-faint);
+    transition:
+      color var(--bj-transition),
+      background-color var(--bj-transition);
+
+    @include focus-ring;
+
+    &--active {
+      color: var(--bj-gold);
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+  }
+
+  &__label {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* --- Barra inferior (movil) --- */
+  &--bar {
+    /* El degradado hacia arriba integra la barra con el contenido en lugar de
+       cortarlo con una franja de color uniforme. */
+    background: linear-gradient(to top, rgb(12 12 17 / 99%) 55%, rgb(21 21 29 / 92%));
+    backdrop-filter: blur(16px) saturate(140%);
+    border-top: 1px solid var(--bj-border);
+    box-shadow: 0 -8px 28px rgb(0 0 0 / 38%);
+
+    .bj-admin-nav__item {
+      flex-direction: column;
+      gap: var(--bj-sp-1);
+      min-height: var(--bj-bottom-nav-h);
+      padding-top: var(--bj-sp-2);
+      padding-bottom: calc(var(--bj-sp-2) + env(safe-area-inset-bottom));
+    }
+
+    /* La capsula detras del icono marca la seccion activa mejor que un trazo:
+       es el gesto que ya conocen de las apps nativas. */
+    .bj-admin-nav__icon {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 32px;
+      border: 1px solid transparent;
+      border-radius: var(--bj-radius-pill);
+      transition:
+        background-color var(--bj-transition),
+        border-color var(--bj-transition),
+        box-shadow var(--bj-transition);
+    }
+
+    .bj-admin-nav__label {
+      font-size: var(--bj-text-xs);
+      line-height: 1;
+    }
+
+    .bj-admin-nav__item--active {
+      .bj-admin-nav__icon {
+        background: radial-gradient(
+          circle at 50% 10%,
+          rgb(242 193 78 / 30%),
+          rgb(242 193 78 / 12%)
+        );
+        border-color: rgb(217 158 34 / 60%);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 14%),
+          0 4px 14px rgb(242 193 78 / 20%);
+      }
+
+      .bj-admin-nav__label {
+        color: var(--bj-gold);
+        font-weight: 700;
+      }
+    }
+
+    .bj-admin-nav__item:not(.bj-admin-nav__item--active):active {
+      .bj-admin-nav__icon {
+        background: rgb(255 255 255 / 7%);
+      }
+    }
+
+    @include tablet-up {
+      display: none;
+    }
+  }
+
+  /* --- Pestañas superiores (escritorio) --- */
+  &--tabs {
+    display: none;
+    gap: var(--bj-sp-2);
+
+    @include tablet-up {
+      display: flex;
+
+      .bj-admin-nav__item {
+        flex: 0 0 auto;
+        gap: var(--bj-sp-2);
+        padding: var(--bj-sp-2) var(--bj-sp-4);
+        border: 1px solid transparent;
+        border-radius: var(--bj-radius-pill);
+
+        &:hover {
+          background: rgb(255 255 255 / 6%);
+          color: var(--bj-text);
+        }
+      }
+
+      .bj-admin-nav__label {
+        font-size: var(--bj-text-sm);
+      }
+
+      .bj-admin-nav__item--active {
+        background: var(--bj-gold-glow);
+        border-color: rgb(217 158 34 / 45%);
+        color: var(--bj-gold);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+
+        &:hover {
+          background: var(--bj-gold-glow);
+          color: var(--bj-gold);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+@use 'styles/mixins' as *;
+
+.bj-admin {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  &__topbar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    background: rgb(14 14 18 / 92%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bj-border);
+  }
+
+  &__topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-4);
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: var(--bj-sp-3) var(--bj-sp-5);
+  }
+
+  &__account {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-3);
+    margin-left: auto;
+  }
+
+  &__barber {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    font-weight: 600;
+
+    @include truncate;
+
+    max-width: 10ch;
+
+    @include tablet-up {
+      max-width: none;
+    }
+  }
+
+  &__signout {
+    padding: var(--bj-sp-1) var(--bj-sp-3);
+    border: 1px solid var(--bj-border-strong);
+    border-radius: var(--bj-radius-pill);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+    font-weight: 600;
+    transition:
+      border-color var(--bj-transition),
+      color var(--bj-transition);
+
+    @include focus-ring;
+
+    &:hover {
+      border-color: var(--bj-red);
+      color: var(--bj-danger-text);
+    }
+  }
+
+  &__main {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    /* Deja aire para que la barra inferior no tape el ultimo elemento. Incluye
+       el area segura porque la barra tambien la suma a su alto. */
+    padding: var(--bj-sp-5) var(--bj-sp-5)
+      calc(var(--bj-bottom-nav-h) + var(--bj-sp-8) + env(safe-area-inset-bottom));
+
+    @include tablet-up {
+      padding-bottom: var(--bj-sp-10);
+    }
+  }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-3);
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: var(--bj-sp-5);
+  }
+
+  &__title {
+    font-family: var(--bj-font-display);
+    font-size: 1.875rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  &__subtitle {
+    margin-top: 2px;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-2);
+    align-items: center;
+  }
+
+  &__bottom {
+    position: fixed;
+    z-index: 30;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    @include tablet-up {
+      display: none;
+    }
+  }
+}

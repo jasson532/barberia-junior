@@ -1,0 +1,99 @@
+@use 'styles/mixins' as *;
+
+.bj-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--bj-shell-max);
+  min-height: 100dvh;
+  margin-inline: auto;
+
+  &__header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    background: rgb(14 14 18 / 88%);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bj-border);
+  }
+
+  &__main {
+    flex: 1;
+    padding: var(--bj-sp-5) var(--bj-sp-5) var(--bj-sp-8);
+  }
+
+  &__footer {
+    position: sticky;
+    z-index: 30;
+    bottom: 0;
+    padding: var(--bj-sp-4) var(--bj-sp-5);
+    padding-bottom: calc(var(--bj-sp-4) + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bj-ink) 60%, rgb(14 14 18 / 85%));
+    border-top: 1px solid var(--bj-border);
+  }
+
+  &__nav {
+    position: sticky;
+    z-index: 30;
+    bottom: 0;
+  }
+
+  /* Si hay CTA y navegacion a la vez, el contenido no debe quedar tapado. */
+  &__footer + &__nav {
+    box-shadow: 0 -1px 0 var(--bj-border);
+  }
+
+  &--wide {
+    max-width: 100%;
+
+    .bj-shell__main {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+    }
+
+    .bj-shell__header > * {
+      max-width: 1280px;
+      margin-inline: auto;
+    }
+  }
+
+  /* En escritorio el contenido se enmarca como una tarjeta centrada. Una
+     columna estrecha sin marco sobre una pantalla ancha se lee como un fallo
+     de maquetacion; enmarcada se lee como una decision. */
+  @include tablet-up {
+    max-width: 560px;
+    min-height: auto;
+    margin-block: var(--bj-sp-8);
+    overflow: hidden;
+    background: var(--bj-surface-gradient);
+    border: 1px solid var(--bj-border);
+    border-radius: var(--bj-radius-xl);
+    box-shadow: var(--bj-shadow-lg);
+
+    &__main {
+      padding-inline: var(--bj-sp-6);
+    }
+
+    /* Dentro de la tarjeta, una cabecera fija al viewport se despegaria del
+       marco: en escritorio acompaña al scroll de la pagina. */
+    &__header,
+    &__footer {
+      position: static;
+    }
+
+    &__header {
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    &--wide {
+      margin-block: 0;
+      overflow: visible;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+}

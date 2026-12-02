@@ -1,0 +1,127 @@
+@use 'styles/mixins' as *;
+
+.bj-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bj-sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--bj-radius-pill);
+  font-family: var(--bj-font-body);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition:
+    transform var(--bj-transition),
+    background-color var(--bj-transition),
+    border-color var(--bj-transition),
+    color var(--bj-transition),
+    box-shadow var(--bj-transition);
+  user-select: none;
+
+  @include tap-target;
+  @include focus-ring;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.42;
+  }
+
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  &__label {
+    @include truncate;
+  }
+
+  /* --- Tamaños --- */
+  &--sm {
+    min-height: 38px;
+    padding: 0 var(--bj-sp-4);
+    font-size: var(--bj-text-xs);
+  }
+
+  &--md {
+    min-height: 48px;
+    padding: 0 var(--bj-sp-5);
+    font-size: var(--bj-text-sm);
+  }
+
+  &--lg {
+    min-height: 58px;
+    padding: 0 var(--bj-sp-6);
+    font-size: var(--bj-text-md);
+  }
+
+  /* --- Variantes --- */
+  &--primary {
+    background: var(--bj-gold-gradient);
+    border-color: var(--bj-gold-soft);
+    color: var(--bj-on-gold);
+    /* El filo claro arriba simula la luz cayendo sobre una superficie curva. */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 38%),
+      var(--bj-shadow-gold);
+
+    &:hover:not(:disabled) {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 44%),
+        0 2px 8px rgb(161 118 11 / 34%),
+        0 16px 38px rgb(242 193 78 / 34%);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--secondary {
+    background: var(--bj-surface-gradient-raised);
+    border-color: var(--bj-border-strong);
+    color: var(--bj-text);
+    box-shadow:
+      var(--bj-edge-light),
+      var(--bj-shadow-sm);
+
+    &:hover:not(:disabled) {
+      border-color: var(--bj-gold);
+      color: var(--bj-gold);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-card);
+    }
+  }
+
+  &--ghost {
+    background: none;
+    color: var(--bj-text-muted);
+
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 7%);
+      color: var(--bj-text);
+    }
+  }
+
+  &--danger {
+    background: var(--bj-red-soft);
+    border-color: var(--bj-danger);
+    color: var(--bj-danger-text);
+
+    &:hover:not(:disabled) {
+      background: var(--bj-danger);
+      color: #fff;
+      box-shadow: 0 10px 26px rgb(232 65 90 / 32%);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--loading {
+    cursor: progress;
+  }
+}

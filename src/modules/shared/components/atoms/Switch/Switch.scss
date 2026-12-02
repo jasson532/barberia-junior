@@ -1,0 +1,58 @@
+@use 'styles/mixins' as *;
+
+.bj-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bj-sp-3);
+
+  &__track {
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 28px;
+    padding: 0;
+    background: var(--bj-surface-raised);
+    border: 1px solid var(--bj-border-strong);
+    border-radius: var(--bj-radius-pill);
+    transition:
+      background-color var(--bj-transition),
+      border-color var(--bj-transition);
+
+    @include focus-ring;
+
+    &--on {
+      background: linear-gradient(135deg, var(--bj-gold), var(--bj-gold-deep));
+      border-color: var(--bj-gold-deep);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--bj-cream);
+    border-radius: 50%;
+    box-shadow: var(--bj-shadow-sm);
+    transform: translateY(-50%);
+    transition: left var(--bj-transition);
+
+    .bj-switch__track--on & {
+      left: 23px;
+      background: var(--bj-on-gold);
+    }
+  }
+
+  &__label {
+    color: var(--bj-text);
+    font-size: var(--bj-text-sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,46 @@
+.bj-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  border-style: solid;
+  border-radius: 50%;
+  animation: bj-spin 700ms linear infinite;
+
+  &--sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  &--md {
+    width: 24px;
+    height: 24px;
+    border-width: 2.5px;
+  }
+
+  &--lg {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+  }
+
+  &--gold {
+    border-color: var(--bj-gold-glow);
+    border-top-color: var(--bj-gold);
+  }
+
+  &--dark {
+    border-color: rgb(26 20 7 / 25%);
+    border-top-color: var(--bj-on-gold);
+  }
+
+  &--light {
+    border-color: rgb(247 243 236 / 25%);
+    border-top-color: var(--bj-cream);
+  }
+}
+
+@keyframes bj-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

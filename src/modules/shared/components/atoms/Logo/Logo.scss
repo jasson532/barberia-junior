@@ -1,0 +1,75 @@
+.bj-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bj-sp-3);
+
+  &__mark {
+    flex-shrink: 0;
+  }
+
+  &__word {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  &__word-main {
+    font-family: var(--bj-font-display);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--bj-cream);
+  }
+
+  &__word-sub {
+    color: var(--bj-gold);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* --- Tamaños --- */
+  &--sm {
+    .bj-logo__mark {
+      width: 28px;
+      height: 28px;
+    }
+
+    .bj-logo__word-main {
+      font-size: var(--bj-text-lg);
+    }
+
+    .bj-logo__word-sub {
+      font-size: 0.5rem;
+    }
+  }
+
+  &--md {
+    .bj-logo__mark {
+      width: 38px;
+      height: 38px;
+    }
+
+    .bj-logo__word-main {
+      font-size: 1.375rem;
+    }
+
+    .bj-logo__word-sub {
+      font-size: 0.5625rem;
+    }
+  }
+
+  &--lg {
+    .bj-logo__mark {
+      width: 60px;
+      height: 60px;
+    }
+
+    .bj-logo__word-main {
+      font-size: 2.25rem;
+    }
+
+    .bj-logo__word-sub {
+      font-size: var(--bj-text-sm);
+    }
+  }
+}

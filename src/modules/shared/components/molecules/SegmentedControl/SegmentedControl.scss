@@ -1,0 +1,63 @@
+@use 'styles/mixins' as *;
+
+.bj-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--bj-radius-pill);
+
+  /* El carril va hundido y la opcion activa sobresale: así se entiende que es
+     un conmutador y no una fila de botones. */
+  @include surface-sunken;
+
+  /* A lo ancho: reparte el espacio si cabe y, si no, el carril se desliza.
+     Antes las opciones se encogian pero el texto no, y se desbordaba. */
+  &--block {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    @include hide-scrollbar;
+
+    .bj-segmented__option {
+      /* Crece para llenar, nunca se encoge por debajo de su texto. El relleno
+         es mas justo que en la variante suelta para que cuatro etiquetas
+         largas entren en la pantalla de un movil sin desplazar. */
+      flex: 1 0 auto;
+      padding-inline: var(--bj-sp-2);
+    }
+  }
+
+  &__option {
+    padding: var(--bj-sp-2) var(--bj-sp-4);
+    border: 1px solid transparent;
+    border-radius: var(--bj-radius-pill);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color var(--bj-transition),
+      color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    @include focus-ring;
+
+    min-height: 38px;
+
+    &:hover:not(&--active) {
+      color: var(--bj-text);
+    }
+
+    &--active {
+      background: var(--bj-surface-gradient-raised);
+      border-color: var(--bj-border-strong);
+      color: var(--bj-gold);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-sm);
+    }
+  }
+}

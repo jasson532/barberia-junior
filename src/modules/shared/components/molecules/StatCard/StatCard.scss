@@ -1,0 +1,73 @@
+@use 'styles/mixins' as *;
+
+.bj-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-1);
+  padding: var(--bj-sp-5);
+
+  @include surface-card;
+
+  border-radius: var(--bj-radius-md);
+
+  &__label {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    font-family: var(--bj-font-display);
+    font-size: var(--bj-display-md);
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+
+  &__delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bj-sp-1);
+    font-size: var(--bj-text-xs);
+    font-weight: 600;
+
+    &--up {
+      color: var(--bj-success);
+    }
+
+    &--down {
+      color: var(--bj-danger);
+    }
+
+    &--flat {
+      color: var(--bj-text-faint);
+    }
+  }
+
+  &__caption {
+    color: var(--bj-text-faint);
+    font-weight: 500;
+  }
+
+  /* La tarjeta de ingresos es la que se mira primero: lleva un halo dorado
+     que la separa del resto sin cambiarle el tamaño. */
+  &--gold {
+    background:
+      radial-gradient(circle at 100% 0%, rgb(242 193 78 / 16%), transparent 62%),
+      var(--bj-surface-gradient);
+    border-color: rgb(217 158 34 / 55%);
+
+    .bj-stat__value {
+      color: var(--bj-gold);
+      text-shadow: 0 0 24px rgb(242 193 78 / 28%);
+    }
+  }
+
+  &--danger {
+    .bj-stat__value {
+      color: var(--bj-danger);
+    }
+  }
+}

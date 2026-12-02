@@ -1,0 +1,35 @@
+@use 'styles/mixins' as *;
+
+.bj-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-4);
+
+  &__message {
+    color: var(--bj-text);
+    font-size: var(--bj-text-md);
+
+    strong {
+      color: var(--bj-gold);
+    }
+  }
+
+  &__warning {
+    padding: var(--bj-sp-3) var(--bj-sp-4);
+    background: var(--bj-red-soft);
+    border: 1px solid var(--bj-red);
+    border-radius: var(--bj-radius-sm);
+    color: var(--bj-danger-text);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+
+    @include tablet-up {
+      flex-direction: row;
+    }
+  }
+}

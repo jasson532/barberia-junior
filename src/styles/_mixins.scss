@@ -1,0 +1,133 @@
+// Breakpoints. El diseño es mobile-first: estos mixins amplian hacia arriba.
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1400px;
+
+@mixin tablet-up {
+  @media (min-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: $bp-desktop) {
+    @content;
+  }
+}
+
+@mixin wide-up {
+  @media (min-width: $bp-wide) {
+    @content;
+  }
+}
+
+// Oculta la barra de scroll manteniendo el desplazamiento.
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Area tactil minima recomendada en movil.
+@mixin tap-target($size: 44px) {
+  min-width: $size;
+  min-height: $size;
+}
+
+@mixin focus-ring($color: var(--bj-gold)) {
+  &:focus-visible {
+    outline: 2px solid #{$color};
+    outline-offset: 2px;
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// --- Superficies ----------------------------------------------------------
+// Una tarjeta plana de un solo color se ve pintada. El degradado sutil, el
+// filo de luz superior y la sombra de dos capas la convierten en un objeto.
+
+@mixin surface-card {
+  background: var(--bj-surface-gradient);
+  border: 1px solid var(--bj-border);
+  border-radius: var(--bj-radius-lg);
+  box-shadow:
+    var(--bj-edge-light),
+    var(--bj-shadow-card);
+}
+
+// Variante elevada, para lo que debe destacar sobre otra tarjeta.
+@mixin surface-raised {
+  background: var(--bj-surface-gradient-raised);
+  border: 1px solid var(--bj-border-strong);
+  border-radius: var(--bj-radius-md);
+  box-shadow:
+    var(--bj-edge-light),
+    var(--bj-shadow-card);
+}
+
+// Hundida: campos y contenedores donde se escribe o se mete contenido.
+@mixin surface-sunken {
+  background: var(--bj-sunken-gradient);
+  border: 1px solid var(--bj-border);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 30%);
+}
+
+// Aspecto de un input, select o campo de hora dentro de un formulario en linea.
+@mixin form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--bj-sp-2) var(--bj-sp-3);
+  border-radius: var(--bj-radius-sm);
+  color: var(--bj-text);
+  font-size: var(--bj-text-sm);
+
+  @include surface-sunken;
+  @include focus-ring;
+
+  &:focus {
+    border-color: var(--bj-gold);
+    outline: none;
+    box-shadow:
+      inset 0 1px 3px rgb(0 0 0 / 30%),
+      0 0 0 3px var(--bj-gold-glow);
+  }
+
+  &:disabled {
+    color: var(--bj-text-faint);
+    cursor: not-allowed;
+  }
+
+  &::placeholder {
+    color: var(--bj-text-faint);
+  }
+}
+
+// Etiqueta corta en mayusculas sobre el campo.
+@mixin field-label {
+  display: block;
+  margin-bottom: var(--bj-sp-2);
+  color: var(--bj-text-muted);
+  font-size: var(--bj-text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+// Lista de elementos configurados, con su accion a la derecha.
+@mixin config-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bj-sp-3);
+  padding: var(--bj-sp-4);
+
+  @include surface-raised;
+}
