@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fuente de public/og-image.png</title>
+
+    <!--
+      Diseño de la imagen que se muestra al compartir el enlace en WhatsApp,
+      Facebook, LinkedIn, Telegram o X.
+
+      PARA REGENERAR EL PNG:
+        1. Abre este archivo en el navegador.
+        2. Captura el área de 1200x630 (el recuadro ocupa exactamente eso).
+        3. Guarda el resultado como public/og-image.png a 1200x630.
+
+      Se hace en HTML y no en SVG a propósito: un SVG incrustado como imagen no
+      puede cargar fuentes externas, así que Bebas Neue no se aplicaría.
+
+      PROVISIONAL: cuando lleguen el logo y el nombre definitivos del negocio,
+      se cambian aquí y se vuelve a exportar.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #05050a;
+      }
+
+      /* 1200x630 es la proporción que esperan los rastreadores sociales. */
+      .og {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 86px;
+        width: 1200px;
+        height: 630px;
+        padding: 0 96px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 60% 70% at 18% 0%, rgb(242 193 78 / 20%), transparent 62%),
+          radial-gradient(ellipse 50% 60% at 96% 12%, rgb(215 38 61 / 14%), transparent 60%),
+          #0e0e12;
+        font-family: 'Outfit', system-ui, sans-serif;
+      }
+
+      /* Mismo grano que el fondo de la app, para que no se vea plana. */
+      .og::after {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+        content: '';
+        mix-blend-mode: overlay;
+        opacity: 0.38;
+        pointer-events: none;
+      }
+
+      .pole {
+        position: relative;
+        flex-shrink: 0;
+        width: 150px;
+        height: 400px;
+        overflow: hidden;
+        border: 7px solid transparent;
+        border-radius: 999px;
+        background:
+          linear-gradient(#f7f3ec, #f7f3ec) padding-box,
+          linear-gradient(140deg, #f7d786, #f2c14e 55%, #d99e22) border-box;
+        box-shadow: 0 28px 70px rgb(0 0 0 / 55%);
+      }
+
+      /* Las franjas del poste. */
+      .pole::before {
+        position: absolute;
+        inset: -60px -120px;
+        background: repeating-linear-gradient(
+          -52deg,
+          #d7263d 0 38px,
+          transparent 38px 86px
+        );
+        content: '';
+      }
+
+      .copy {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .eyebrow {
+        color: #f2c14e;
+        font-size: 25px;
+        font-weight: 700;
+        letter-spacing: 7px;
+        text-transform: uppercase;
+      }
+
+      .brand {
+        margin: 18px 0 0;
+        color: #f7f3ec;
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 148px;
+        font-weight: 400;
+        letter-spacing: 4px;
+        line-height: 0.86;
+      }
+
+      .sub {
+        margin-top: 6px;
+        color: #f2c14e;
+        font-size: 44px;
+        font-weight: 600;
+        letter-spacing: 13px;
+        text-transform: uppercase;
+      }
+
+      .rule {
+        width: 132px;
+        height: 5px;
+        margin: 34px 0 30px;
+        background: linear-gradient(90deg, #f7d786, #d99e22);
+        border-radius: 999px;
+      }
+
+      .claim {
+        color: #dcdce6;
+        font-size: 36px;
+        font-weight: 500;
+      }
+
+      .claim-soft {
+        margin-top: 10px;
+        color: #8e8ea3;
+        font-size: 29px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="og">
+      <div class="pole"></div>
+
+      <div class="copy">
+        <span class="eyebrow">Reserva en línea</span>
+        <h1 class="brand">JUNIOR</h1>
+        <span class="sub">Barber Club</span>
+        <span class="rule"></span>
+        <p class="claim">Elige día y hora en segundos.</p>
+        <p class="claim-soft">Sin filas, sin llamadas.</p>
+      </div>
+    </div>
+  </body>
+</html>

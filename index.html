@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0"
+    />
+
+    <!-- SEO base -->
+    <title>JUNIOR Barber Club | Reserva tu corte en línea</title>
+    <meta
+      name="description"
+      content="Reserva tu cita en JUNIOR Barber Club. Elige día y hora en segundos, sin filas ni llamadas. Te confirmamos por WhatsApp."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0E0E12" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!--
+      Open Graph (WhatsApp, Facebook, LinkedIn, Telegram).
+      La imagen DEBE ir con URL absoluta: los rastreadores no resuelven rutas
+      relativas, y con `/og-image.png` la tarjeta sale sin imagen. De ahí que
+      %VITE_SITE_URL% se inyecte en el build desde .env.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:site_name" content="JUNIOR Barber Club" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="JUNIOR Barber Club | Reserva tu corte en línea" />
+    <meta
+      property="og:description"
+      content="Elige día y hora en segundos. Sin filas, sin llamadas."
+    />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:secure_url" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Poste de barbero junto al nombre JUNIOR Barber Club"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JUNIOR Barber Club | Reserva tu corte en línea" />
+    <meta
+      name="twitter:description"
+      content="Elige día y hora en segundos. Sin filas, sin llamadas."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Poste de barbero junto al nombre JUNIOR Barber Club"
+    />
+
+    <!-- Iconos e instalación en el teléfono -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="JUNIOR" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Datos estructurados. Permiten a Google mostrar la barbería como negocio
+      local, con horario y valoraciones.
+
+      PENDIENTE al tener los datos reales: dirección, teléfono, coordenadas y
+      el horario definitivo. Sin dirección el negocio no aparece en el mapa.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "JUNIOR Barber Club",
+        "description": "Barbería con reserva de citas en línea. Elige día y hora en segundos.",
+        "url": "%VITE_SITE_URL%/",
+        "image": "%VITE_SITE_URL%/og-image.png",
+        "priceRange": "$$",
+        "currenciesAccepted": "COP",
+        "areaServed": "CO",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "09:00",
+            "closes": "19:00"
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "%VITE_SITE_URL%/reservar",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": { "@type": "Reservation", "name": "Cita de barbería" }
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
