@@ -1,0 +1,33 @@
+@use 'styles/mixins' as *;
+
+.bj-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-5);
+
+  &__kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--bj-sp-3);
+
+    @include desktop-up {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__loading {
+    display: grid;
+    place-items: center;
+    padding: var(--bj-sp-12) 0;
+  }
+
+  &__error {
+    margin-bottom: var(--bj-sp-4);
+    padding: var(--bj-sp-3) var(--bj-sp-4);
+    background: var(--bj-red-soft);
+    border: 1px solid var(--bj-red);
+    border-radius: var(--bj-radius-sm);
+    color: var(--bj-danger-text);
+    font-size: var(--bj-text-sm);
+  }
+}

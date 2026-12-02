@@ -1,0 +1,67 @@
+@use 'styles/mixins' as *;
+
+.bj-breaks {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+  }
+
+  &__item {
+    @include config-list-item;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__range {
+    font-size: var(--bj-text-md);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__meta {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+  }
+
+  &__empty {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-3);
+    align-items: flex-end;
+    padding-top: var(--bj-sp-4);
+    border-top: 1px dashed var(--bj-border-strong);
+  }
+
+  &__field {
+    flex: 1 1 120px;
+    min-width: 0;
+
+    &--grow {
+      flex: 2 1 160px;
+    }
+
+    input,
+    select {
+      @include form-control;
+    }
+  }
+
+  &__label {
+    @include field-label;
+  }
+
+  &__hint {
+    color: var(--bj-danger-text);
+    font-size: var(--bj-text-xs);
+  }
+}

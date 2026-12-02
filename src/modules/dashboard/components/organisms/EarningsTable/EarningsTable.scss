@@ -1,0 +1,91 @@
+@use 'styles/mixins' as *;
+
+.bj-earnings {
+  overflow-x: auto;
+
+  @include hide-scrollbar;
+
+  &__table {
+    width: 100%;
+    min-width: 320px;
+    font-size: var(--bj-text-sm);
+
+    th,
+    td {
+      padding: var(--bj-sp-3) var(--bj-sp-2);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th {
+      color: var(--bj-text-muted);
+      font-size: var(--bj-text-2xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--bj-border-strong);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--bj-border);
+
+      &:hover {
+        background: rgb(255 255 255 / 3%);
+      }
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+
+    tfoot {
+      th,
+      td {
+        padding-top: var(--bj-sp-4);
+        border-top: 2px solid var(--bj-border-strong);
+        font-weight: 700;
+      }
+
+      th {
+        color: var(--bj-text-muted);
+        font-size: var(--bj-text-2xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  &__num {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+
+  &__current {
+    color: var(--bj-gold);
+  }
+
+  &__up {
+    color: var(--bj-success);
+  }
+
+  &__down {
+    color: var(--bj-danger);
+  }
+
+  /* En pantallas estrechas se ocultan las columnas secundarias. */
+  &__hide-sm {
+    display: none;
+
+    @include tablet-up {
+      display: table-cell;
+    }
+  }
+
+  &__empty {
+    padding: var(--bj-sp-6) var(--bj-sp-4);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    text-align: center;
+  }
+}

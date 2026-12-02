@@ -1,0 +1,55 @@
+@use 'styles/mixins' as *;
+
+.bj-login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--bj-sp-5);
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-5);
+    align-items: stretch;
+    width: 100%;
+    max-width: 400px;
+    padding: var(--bj-sp-10) var(--bj-sp-6);
+    border-radius: var(--bj-radius-xl);
+
+    @include surface-card;
+
+    box-shadow:
+      var(--bj-edge-light),
+      var(--bj-shadow-lg);
+
+    > .bj-logo-link {
+      align-self: center;
+    }
+  }
+
+  &__intro {
+    text-align: center;
+  }
+
+  &__title {
+    font-family: var(--bj-font-display);
+    font-size: var(--bj-display-md);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  &__text {
+    margin-top: var(--bj-sp-2);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__error {
+    padding: var(--bj-sp-3) var(--bj-sp-4);
+    background: var(--bj-red-soft);
+    border: 1px solid var(--bj-danger);
+    border-radius: var(--bj-radius-sm);
+    color: var(--bj-danger-text);
+    font-size: var(--bj-text-sm);
+  }
+}

@@ -1,0 +1,71 @@
+@use 'styles/mixins' as *;
+
+.bj-timeoff {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+  }
+
+  &__item {
+    @include config-list-item;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__date {
+    font-size: var(--bj-text-md);
+    font-weight: 600;
+  }
+
+  &__meta {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+  }
+
+  &__empty {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-3);
+    align-items: flex-end;
+    padding-top: var(--bj-sp-4);
+    border-top: 1px dashed var(--bj-border-strong);
+  }
+
+  &__field {
+    flex: 1 1 130px;
+    min-width: 0;
+
+    &--grow {
+      flex: 2 1 170px;
+    }
+
+    &--switch {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+    }
+
+    input {
+      @include form-control;
+    }
+  }
+
+  &__label {
+    @include field-label;
+  }
+
+  &__hint {
+    color: var(--bj-danger-text);
+    font-size: var(--bj-text-xs);
+  }
+}

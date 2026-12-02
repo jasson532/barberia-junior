@@ -1,0 +1,40 @@
+.bj-chart {
+  width: 100%;
+
+  /* Recharts pinta el texto de la leyenda con color propio; se fuerza aqui. */
+  .recharts-legend-item-text {
+    color: var(--bj-text-muted) !important;
+  }
+
+  &__tooltip {
+    padding: var(--bj-sp-3);
+    background: var(--bj-surface-raised);
+    border: 1px solid var(--bj-border-strong);
+    border-radius: var(--bj-radius-sm);
+    box-shadow: var(--bj-shadow-md);
+    font-size: var(--bj-text-xs);
+  }
+
+  &__tooltip-label {
+    margin-bottom: var(--bj-sp-2);
+    color: var(--bj-text);
+    font-weight: 700;
+  }
+
+  &__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-2);
+    color: var(--bj-text-muted);
+
+    strong {
+      color: var(--bj-text);
+    }
+  }
+
+  &__tooltip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+}

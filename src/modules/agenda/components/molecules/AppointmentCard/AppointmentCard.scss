@@ -1,0 +1,117 @@
+@use 'styles/mixins' as *;
+
+.bj-appt {
+  display: flex;
+  gap: var(--bj-sp-4);
+  padding: var(--bj-sp-4);
+  background: var(--bj-surface-gradient);
+  border: 1px solid var(--bj-border);
+  /* Franja de color a la izquierda: el estado se reconoce sin leer. */
+  border-left: 3px solid var(--bj-border-strong);
+  border-radius: var(--bj-radius-md);
+
+  &--registrada {
+    border-left-color: var(--bj-status-registrada);
+  }
+
+  &--atendida {
+    border-left-color: var(--bj-status-atendida);
+  }
+
+  &--cancelada {
+    border-left-color: var(--bj-status-cancelada);
+    opacity: 0.6;
+  }
+
+  &__time {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 2px;
+    align-items: flex-start;
+    min-width: 62px;
+  }
+
+  &__hour {
+    color: var(--bj-text);
+    font-size: var(--bj-text-md);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__hour-end {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-2xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+    min-width: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-3);
+  }
+
+  &__who {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__client {
+    font-size: var(--bj-text-md);
+    font-weight: 600;
+
+    @include truncate;
+  }
+
+  &__phone {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+      color: var(--bj-success);
+      text-decoration: underline;
+    }
+  }
+
+  &__barber {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-xs);
+  }
+
+  &__money {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-2);
+    align-items: baseline;
+  }
+
+  &__total {
+    color: var(--bj-gold);
+    font-size: var(--bj-text-md);
+    font-weight: 700;
+  }
+
+  &__extra {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-2xs);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bj-sp-2);
+  }
+}
