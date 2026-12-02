@@ -18,12 +18,26 @@ const seoFiles = (siteUrl: string): Plugin => ({
   name: 'bj-seo-files',
   apply: 'build',
 
+  /**
+   * Se valida el formato, no solo la presencia. Un valor como `mi-proyecto`
+   * no da ningun error visible y produce un canonical, un sitemap y un
+   * og:image invalidos: la tarjeta sale sin imagen y el buscador no indexa.
+   * Un aviso no basta, porque en los registros de un despliegue se pierde.
+   */
   buildStart() {
     if (!siteUrl) {
-      this.warn(
-        'VITE_SITE_URL no esta definida. Las tarjetas de WhatsApp y Facebook ' +
-          'saldran sin imagen, y no se generaran robots.txt ni sitemap.xml. ' +
-          'Definela en .env.local o en las variables del despliegue.',
+      this.error(
+        'Falta VITE_SITE_URL. Debe ser la URL publica completa, por ejemplo ' +
+          'https://barberia-junior.vercel.app (sin barra final). Sin ella el ' +
+          'canonical, el sitemap y la imagen al compartir quedan invalidos.',
+      );
+    }
+
+    if (!/^https?:\/\/[^\s/]+/.test(siteUrl)) {
+      this.error(
+        `VITE_SITE_URL no es una URL valida: "${siteUrl}". Debe empezar por ` +
+          'https:// e incluir el dominio, por ejemplo ' +
+          'https://barberia-junior.vercel.app (sin barra final).',
       );
     }
   },

@@ -72,6 +72,25 @@ npm run dev
 
 Si faltan las credenciales la app muestra una pantalla de configuración en vez de fallar.
 
+## Despliegue en Vercel
+
+Variables de entorno del proyecto en Vercel:
+
+| Variable | Valor |
+| --- | --- |
+| `VITE_SUPABASE_URL` | URL del proyecto de Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` |
+| `VITE_SITE_URL` | URL pública completa, sin barra final |
+
+`vercel.json` reescribe cualquier ruta a `index.html`. Sin eso, todo lo que no sea `/` da
+404 al entrar directo o al recargar, porque el enrutado lo resuelve el navegador. Vercel
+comprueba el sistema de archivos antes de aplicar reescrituras, así que los assets se siguen
+sirviendo tal cual.
+
+También fija el caché: los archivos de `/assets` llevan hash en el nombre y se cachean un
+año; `index.html` no se cachea, porque es quien apunta a esos archivos y si queda cacheado
+un despliegue nuevo no llega al usuario.
+
 ## Scripts
 
 | Comando           | Para qué                        |
@@ -124,16 +143,22 @@ consecuencia, un cliente que entra desde otro dispositivo escribe sus datos de n
 iconos de instalación y datos estructurados `HairSalon` con una `ReserveAction` apuntando a
 `/reservar`.
 
-### `VITE_SITE_URL` es obligatoria en producción
+### `VITE_SITE_URL` es obligatoria
 
 ```
-VITE_SITE_URL=https://juniorbarber.co
+VITE_SITE_URL=https://barberia-junior.vercel.app
 ```
+
+URL completa, con `https://` y **sin barra final**.
 
 Los rastreadores de WhatsApp y Facebook **no resuelven rutas relativas**: con
 `og:image="/og-image.png"` la tarjeta sale sin imagen. Por eso el dominio se inyecta en el
 build con `%VITE_SITE_URL%` y de ahí salen también `robots.txt` y `sitemap.xml`, que exigen
-URL absoluta. Si la variable falta, el build avisa y esos dos archivos no se generan.
+URL absoluta.
+
+**El build falla si falta o si no tiene formato de URL.** Un valor como `barberia-junior`
+no produce ningún error visible pero genera un canonical, un sitemap y un `og:image`
+inválidos. Un aviso no bastaba: en los registros de un despliegue pasa desapercibido.
 
 ### Archivos
 

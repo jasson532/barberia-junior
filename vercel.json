@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "rewrites": [
+    {
+      "comment": "La app resuelve el enrutado en el navegador, asi que el servidor debe devolver index.html para cualquier ruta. Sin esto todo lo que no sea / da 404 al entrar directo o al recargar. Vercel comprueba el sistema de archivos antes de aplicar reescrituras, asi que los assets siguen sirviendose tal cual.",
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+
+  "headers": [
+    {
+      "comment": "Vite pone un hash en el nombre de cada archivo generado: si el contenido cambia, cambia el nombre. Por eso se pueden cachear para siempre.",
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "comment": "index.html NO se cachea: es lo que apunta a los assets con hash, y si queda cacheado un despliegue nuevo no llega al usuario.",
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}
