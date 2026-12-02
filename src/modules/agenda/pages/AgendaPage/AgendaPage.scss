@@ -22,7 +22,7 @@
 
   &__summary {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--bj-sp-3);
     margin: 0;
     padding: var(--bj-sp-4);
@@ -41,11 +41,13 @@
     dd {
       margin: 2px 0 0;
       font-family: var(--bj-font-display);
-      font-size: 1.5rem;
+      font-size: var(--bj-display-sm);
+      /* Misma razon que en StatCard: una cifra partida enganaria. */
+      overflow-wrap: normal;
     }
 
     @include tablet-up {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -81,10 +83,13 @@
 
   &__list {
     display: grid;
+    /* `minmax(0, 1fr)` y no `1fr`: el minimo por defecto de una pista es
+       `auto`, que impide que el contenido se encoja y provoca desbordes. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--bj-sp-3);
 
     @include desktop-up {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

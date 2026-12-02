@@ -3,6 +3,10 @@
 .bj-appt {
   display: flex;
   gap: var(--bj-sp-4);
+  /* Sin esto la tarjeta no puede bajar de su ancho minimo de contenido, que un
+     nombre largo con `white-space: nowrap` empuja por encima del ancho de la
+     pantalla, y se desborda. Con min-width 0 encoge y el nombre se recorta. */
+  min-width: 0;
   padding: var(--bj-sp-4);
   background: var(--bj-surface-gradient);
   border: 1px solid var(--bj-border);
@@ -29,7 +33,7 @@
     flex-shrink: 0;
     gap: 2px;
     align-items: flex-start;
-    min-width: 62px;
+    min-width: 48px;
   }
 
   &__hour {
@@ -57,13 +61,19 @@
 
   &__head {
     display: flex;
+    /* En pantallas estrechas la insignia baja a su propia linea en vez de
+       robarle espacio al nombre, que es el dato que el barbero busca. */
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--bj-sp-3);
+    gap: var(--bj-sp-2) var(--bj-sp-3);
   }
 
   &__who {
     display: flex;
-    flex: 1;
+    /* La base reserva sitio para el nombre: con `flex: 1` se quedaba en cero
+       y el nombre desaparecia. 120 px entra junto al avatar incluso en la
+       pantalla mas estrecha, en vez de obligar a la fila a partirse. */
+    flex: 1 1 120px;
     flex-direction: column;
     min-width: 0;
   }
@@ -79,6 +89,9 @@
     color: var(--bj-text-muted);
     font-size: var(--bj-text-xs);
     font-variant-numeric: tabular-nums;
+
+    /* Un telefono partido en varias lineas es ilegible. */
+    @include truncate;
 
     &:hover {
       color: var(--bj-success);

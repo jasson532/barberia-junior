@@ -23,6 +23,10 @@
     font-size: var(--bj-display-md);
     letter-spacing: 0.01em;
     line-height: 1.05;
+    /* Una cifra nunca se parte: el reset global permite cortar dentro de una
+       palabra, y '$ 12.450.' en una linea se lee como otra cantidad. */
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 
   &__delta {

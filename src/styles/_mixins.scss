@@ -21,6 +21,16 @@ $bp-wide: 1400px;
   }
 }
 
+// Umbral a partir del cual caben dos columnas con un importe de siete cifras
+// en la tipografia de display. Por debajo, una sola columna.
+$bp-wide-phone: 480px;
+
+@mixin wide-phone-up {
+  @media (min-width: $bp-wide-phone) {
+    @content;
+  }
+}
+
 // Oculta la barra de scroll manteniendo el desplazamiento.
 @mixin hide-scrollbar {
   scrollbar-width: none;

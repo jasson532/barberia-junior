@@ -1,5 +1,5 @@
 import { Avatar, Button, StatusPill } from 'modules/shared/components/atoms';
-import { formatTime } from 'modules/shared/utils/datetime';
+import { formatTime24 } from 'modules/shared/utils/datetime';
 import { formatCurrency, formatPhone } from 'modules/shared/utils/formatters';
 import type { AppointmentStatus } from 'modules/shared/types/database.types';
 import type { Appointment } from 'modules/agenda/types/agenda.types';
@@ -24,9 +24,12 @@ const AppointmentCard = ({
 
   return (
     <article className={`bj-appt bj-appt--${appointment.status}`}>
+      {/* Formato de 24 horas en la agenda del barbero: '9:00 a. m.' ocupa 77 px
+          y '09:00' la mitad, espacio que necesita el nombre del cliente. En el
+          lado del cliente se mantiene el formato de 12 horas. */}
       <div className="bj-appt__time">
-        <span className="bj-appt__hour">{formatTime(appointment.startsAt)}</span>
-        <span className="bj-appt__hour-end">{formatTime(appointment.endsAt)}</span>
+        <span className="bj-appt__hour">{formatTime24(appointment.startsAt)}</span>
+        <span className="bj-appt__hour-end">{formatTime24(appointment.endsAt)}</span>
       </div>
 
       <div className="bj-appt__body">

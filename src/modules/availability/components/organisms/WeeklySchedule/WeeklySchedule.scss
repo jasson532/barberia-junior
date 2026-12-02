@@ -10,7 +10,7 @@
     grid-template-areas:
       'toggle button'
       'times times';
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--bj-sp-3);
     align-items: center;
     padding: var(--bj-sp-3);
@@ -27,7 +27,7 @@
 
     @include tablet-up {
       grid-template-areas: 'toggle times button';
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: minmax(0, 1fr) auto auto;
     }
   }
 

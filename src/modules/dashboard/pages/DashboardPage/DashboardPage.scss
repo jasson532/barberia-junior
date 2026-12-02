@@ -5,13 +5,20 @@
   flex-direction: column;
   gap: var(--bj-sp-5);
 
+  /* Una columna en movil: medido, a dos columnas en 320 px un importe de siete
+     cifras no cabe ni reduciendo la fuente, y partirlo daria '$ 12.450.' en una
+     linea, que se lee como otra cantidad. */
   &__kpis {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--bj-sp-3);
 
+    @include wide-phone-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     @include desktop-up {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
