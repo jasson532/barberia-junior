@@ -1,0 +1,127 @@
+.bj-confirmed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-4);
+  align-items: center;
+  padding-top: var(--bj-sp-6);
+  text-align: center;
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    padding: var(--bj-sp-3) var(--bj-sp-5);
+  }
+
+  &--empty {
+    justify-content: center;
+    min-height: 60dvh;
+  }
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(circle, var(--bj-gold-glow), transparent 70%);
+    border-radius: 50%;
+  }
+
+  &__check {
+    width: 64px;
+    height: 64px;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__check-ring {
+    stroke: var(--bj-gold);
+    stroke-width: 2;
+    stroke-dasharray: 139;
+    animation: bj-draw 600ms var(--bj-ease) forwards;
+    stroke-dashoffset: 139;
+  }
+
+  &__check-mark {
+    stroke: var(--bj-gold);
+    stroke-width: 3.5;
+    stroke-dasharray: 36;
+    animation: bj-draw 400ms var(--bj-ease) 320ms forwards;
+    stroke-dashoffset: 36;
+  }
+
+  &__title {
+    font-family: var(--bj-font-display);
+    font-size: 2.125rem;
+    font-weight: 400;
+  }
+
+  &__text {
+    max-width: 30ch;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-md);
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+    width: 100%;
+    margin: var(--bj-sp-2) 0 0;
+    padding: var(--bj-sp-5);
+    background: var(--bj-surface-gradient);
+    border: 1px solid var(--bj-border);
+    border-radius: var(--bj-radius-lg);
+    text-align: left;
+  }
+
+  &__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bj-sp-4);
+
+    dt {
+      flex-shrink: 0;
+      color: var(--bj-text-muted);
+      font-size: var(--bj-text-sm);
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--bj-text-sm);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    &--total {
+      margin-top: var(--bj-sp-1);
+      padding-top: var(--bj-sp-3);
+      border-top: 1px dashed var(--bj-border-strong);
+
+      dd {
+        color: var(--bj-gold);
+        font-size: var(--bj-text-lg);
+      }
+    }
+  }
+
+
+  &__note {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-xs);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+    width: 100%;
+  }
+}
+
+@keyframes bj-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

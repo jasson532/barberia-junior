@@ -1,0 +1,149 @@
+@use 'styles/mixins' as *;
+
+.bj-home {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--bj-sp-5);
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-8);
+    width: 100%;
+    max-width: 420px;
+
+    @include tablet-up {
+      max-width: 460px;
+      padding: var(--bj-sp-10) var(--bj-sp-8);
+      background: var(--bj-surface-gradient);
+      border: 1px solid var(--bj-border);
+      border-radius: var(--bj-radius-xl);
+      box-shadow: var(--bj-shadow-lg);
+    }
+  }
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-4);
+    align-items: center;
+    text-align: center;
+  }
+
+  &__tagline {
+    max-width: 26ch;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-md);
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-4);
+    padding: var(--bj-sp-5);
+    transition:
+      transform var(--bj-transition),
+      border-color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    @include surface-card;
+    @include focus-ring;
+
+    &:hover {
+      border-color: var(--bj-border-strong);
+      transform: translateY(-3px);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-md);
+    }
+
+    &:active {
+      transform: scale(0.985);
+    }
+
+    /* La reserva es la acción que busca la mayoría; el acceso del barbero
+       queda disponible pero sin competir visualmente. */
+    &--primary {
+      background: var(--bj-gold-gradient);
+      border-color: var(--bj-gold-soft);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 38%),
+        var(--bj-shadow-gold);
+
+      .bj-home__option-icon {
+        background: rgb(26 20 7 / 14%);
+        color: var(--bj-on-gold);
+      }
+
+      .bj-home__option-text strong {
+        color: var(--bj-on-gold);
+      }
+
+      .bj-home__option-text small {
+        color: rgb(26 20 7 / 70%);
+      }
+
+      .bj-home__option-arrow {
+        color: var(--bj-on-gold);
+      }
+
+      &:hover {
+        border-color: var(--bj-gold-soft);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 44%),
+          0 2px 8px rgb(161 118 11 / 34%),
+          0 18px 42px rgb(242 193 78 / 32%);
+      }
+    }
+  }
+
+  &__option-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bj-surface-raised);
+    border-radius: var(--bj-radius-md);
+    color: var(--bj-gold);
+  }
+
+  &__option-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+
+    strong {
+      color: var(--bj-text);
+      font-size: var(--bj-text-lg);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    small {
+      color: var(--bj-text-muted);
+      font-size: var(--bj-text-sm);
+    }
+  }
+
+  &__option-arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--bj-text-faint);
+  }
+
+  &__footer {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-xs);
+    text-align: center;
+  }
+}

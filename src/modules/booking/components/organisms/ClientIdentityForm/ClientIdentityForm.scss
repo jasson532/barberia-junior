@@ -1,0 +1,46 @@
+.bj-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-6);
+  padding-top: var(--bj-sp-4);
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+  }
+
+  &__eyebrow {
+    color: var(--bj-gold);
+    font-size: var(--bj-text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-family: var(--bj-font-display);
+    font-size: var(--bj-display-lg);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    line-height: 1;
+  }
+
+  &__text {
+    max-width: 34ch;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-4);
+  }
+
+  &__legal {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-2xs);
+    text-align: center;
+  }
+}

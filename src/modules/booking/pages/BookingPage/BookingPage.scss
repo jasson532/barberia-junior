@@ -1,0 +1,176 @@
+@use 'styles/mixins' as *;
+
+.bj-booking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-8);
+
+  &__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bj-sp-3);
+    padding: var(--bj-sp-3) var(--bj-sp-5);
+  }
+
+  /* Acceso al historial, al cierre del flujo. Mismo patrón que las opciones de
+     la portada, para que se reconozca como una entrada y no como otro paso. */
+  &__history {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-4);
+    padding: var(--bj-sp-4) var(--bj-sp-5);
+    transition:
+      transform var(--bj-transition),
+      border-color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    @include surface-card;
+    @include focus-ring;
+
+    &:hover {
+      border-color: var(--bj-gold);
+      transform: translateY(-2px);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-md);
+
+      .bj-booking__history-arrow {
+        color: var(--bj-gold);
+      }
+    }
+
+    &:active {
+      transform: scale(0.985);
+    }
+  }
+
+  &__history-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bj-gold-glow);
+    border: 1px solid rgb(217 158 34 / 45%);
+    border-radius: var(--bj-radius-md);
+    color: var(--bj-gold);
+  }
+
+  &__history-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+
+    strong {
+      color: var(--bj-text);
+      font-size: var(--bj-text-lg);
+      font-weight: 600;
+    }
+
+    small {
+      color: var(--bj-text-muted);
+      font-size: var(--bj-text-sm);
+    }
+  }
+
+  &__history-arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--bj-text-faint);
+    transition: color var(--bj-transition);
+  }
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-2);
+  }
+
+  &__eyebrow {
+    color: var(--bj-gold);
+    font-size: var(--bj-text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-family: var(--bj-font-display);
+    font-size: var(--bj-display-xl);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    line-height: 0.93;
+    /* Degradado en el texto: el titular deja de ser un bloque plano de crema. */
+    background: linear-gradient(170deg, #fffaf0 0%, #d9d3c6 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__price {
+    margin-top: var(--bj-sp-2);
+    color: var(--bj-text);
+    font-size: var(--bj-text-xl);
+    font-weight: 700;
+
+    span {
+      color: var(--bj-text-faint);
+      font-size: var(--bj-text-sm);
+      font-weight: 500;
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-3);
+    font-size: var(--bj-text-xl);
+    font-weight: 600;
+  }
+
+  &__step {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 30% 20%, rgb(242 193 78 / 34%), rgb(242 193 78 / 12%));
+    border: 1px solid var(--bj-gold-deep);
+    border-radius: 50%;
+    color: var(--bj-gold);
+    font-size: var(--bj-text-xs);
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  }
+
+  &__day-label {
+    margin-top: calc(var(--bj-sp-1) * -1);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-md);
+  }
+
+  &__loading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-4);
+    align-items: center;
+    justify-content: center;
+    min-height: 60dvh;
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-md);
+    text-align: center;
+  }
+
+  &__error {
+    color: var(--bj-danger-text);
+  }
+}

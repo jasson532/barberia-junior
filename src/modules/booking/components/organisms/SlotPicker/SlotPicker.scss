@@ -1,0 +1,113 @@
+@use 'styles/mixins' as *;
+
+.bj-slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-6);
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bj-sp-3);
+  }
+
+  &__group-title {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-2);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  &__chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--bj-sp-3);
+  }
+
+  &__chip {
+    min-height: 54px;
+    padding: var(--bj-sp-3) var(--bj-sp-2);
+    color: var(--bj-text);
+    font-size: var(--bj-text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition:
+      transform var(--bj-transition),
+      border-color var(--bj-transition),
+      color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    @include surface-card;
+    @include focus-ring;
+
+    border-radius: var(--bj-radius-md);
+
+    &:not(:disabled):hover {
+      border-color: var(--bj-gold);
+      color: var(--bj-gold);
+      transform: translateY(-2px);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-md);
+    }
+
+    &:not(:disabled):active {
+      transform: scale(0.95);
+    }
+
+    &--selected {
+      background: var(--bj-gold-gradient);
+      border-color: var(--bj-gold-soft);
+      color: var(--bj-on-gold);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 34%),
+        var(--bj-shadow-gold);
+
+      &:not(:disabled):hover {
+        border-color: var(--bj-gold-soft);
+        color: var(--bj-on-gold);
+      }
+    }
+
+    /* Una franja ocupada se muestra, no se esconde: comunica que el cupo existe
+       pero ya lo tomaron, y evita que el usuario crea que no hay agenda. */
+    &--taken {
+      background: none;
+      border-style: dashed;
+      border-color: var(--bj-border);
+      color: var(--bj-text-faint);
+      box-shadow: none;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    &--skeleton {
+      min-height: 54px;
+      background: linear-gradient(
+        100deg,
+        var(--bj-surface) 30%,
+        var(--bj-surface-raised) 50%,
+        var(--bj-surface) 70%
+      );
+      background-size: 220% 100%;
+      border-color: transparent;
+      box-shadow: none;
+      animation: bj-shimmer 1.3s ease-in-out infinite;
+    }
+  }
+
+  &__empty {
+    padding: var(--bj-sp-8) var(--bj-sp-4);
+    background: var(--bj-sunken-gradient);
+    border: 1px dashed var(--bj-border-strong);
+    border-radius: var(--bj-radius-md);
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    text-align: center;
+  }
+}

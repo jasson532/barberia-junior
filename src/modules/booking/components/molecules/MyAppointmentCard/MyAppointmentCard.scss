@@ -1,0 +1,80 @@
+@use 'styles/mixins' as *;
+
+.bj-my-appt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bj-sp-3);
+  padding: var(--bj-sp-4) var(--bj-sp-5);
+
+  @include surface-card;
+
+  border-radius: var(--bj-radius-md);
+  /* Franja de estado a la izquierda, igual que en la agenda del barbero. */
+  border-left: 3px solid var(--bj-border-strong);
+
+  &--registrada {
+    border-left-color: var(--bj-status-registrada);
+  }
+
+  &--atendida {
+    border-left-color: var(--bj-status-atendida);
+  }
+
+  &--cancelada {
+    border-left-color: var(--bj-status-cancelada);
+    opacity: 0.62;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bj-sp-3);
+  }
+
+  &__when {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__date {
+    font-size: var(--bj-text-md);
+    font-weight: 600;
+  }
+
+  &__time {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--bj-sp-3);
+    padding-top: var(--bj-sp-3);
+    border-top: 1px dashed var(--bj-border);
+  }
+
+  &__barber {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-sm);
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--bj-gold);
+    font-size: var(--bj-text-md);
+    font-weight: 700;
+
+    small {
+      color: var(--bj-text-faint);
+      font-size: var(--bj-text-2xs);
+      font-weight: 500;
+    }
+  }
+}

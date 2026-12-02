@@ -1,0 +1,207 @@
+@use 'styles/mixins' as *;
+
+.bj-day-strip {
+  /* Se extiende de borde a borde aunque el contenedor tenga padding, para que
+     las tarjetas se "asomen" y se note que hay mas dias al deslizar. */
+  margin-inline: calc(var(--bj-sp-5) * -1);
+
+  /* Cabecera con el mes. Lleva el padding lateral del contenedor porque la
+     tira se sale a los bordes para dejar asomar las tarjetas. */
+  &__month-header {
+    display: flex;
+    align-items: center;
+    gap: var(--bj-sp-3);
+    margin-inline: var(--bj-sp-5);
+
+    /* Línea que se extiende hasta el borde: separa sin añadir otro borde. */
+    &::after {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--bj-border-strong), transparent);
+      content: '';
+    }
+
+    &--skeleton {
+      height: 24px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  &__month-name {
+    color: var(--bj-gold);
+    font-family: var(--bj-font-display);
+    font-size: var(--bj-display-sm);
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    text-shadow: 0 0 22px rgb(242 193 78 / 24%);
+    white-space: nowrap;
+  }
+
+  &__track {
+    display: flex;
+    gap: var(--bj-sp-3);
+    padding: var(--bj-sp-4) var(--bj-sp-5) var(--bj-sp-5);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+
+    @include hide-scrollbar;
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bj-sp-2);
+    width: 86px;
+    padding: var(--bj-sp-4) var(--bj-sp-2) var(--bj-sp-3);
+    scroll-snap-align: center;
+    transition:
+      transform var(--bj-transition),
+      border-color var(--bj-transition),
+      box-shadow var(--bj-transition);
+
+    @include surface-card;
+    @include focus-ring;
+
+    &:not(:disabled):hover {
+      border-color: var(--bj-border-strong);
+      transform: translateY(-3px);
+      box-shadow:
+        var(--bj-edge-light),
+        var(--bj-shadow-md);
+    }
+
+    &:not(:disabled):active {
+      transform: scale(0.96);
+    }
+
+    &--selected {
+      background: var(--bj-gold-gradient);
+      border-color: var(--bj-gold-soft);
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 34%),
+        var(--bj-shadow-gold);
+      transform: translateY(-4px);
+
+      .bj-day-strip__weekday,
+      .bj-day-strip__number,
+      .bj-day-strip__hint,
+      .bj-day-strip__month {
+        color: var(--bj-on-gold);
+      }
+
+      .bj-day-strip__meter {
+        background: rgb(26 20 7 / 22%);
+      }
+
+      .bj-day-strip__meter-fill {
+        background: var(--bj-on-gold);
+      }
+
+      &:not(:disabled):hover {
+        border-color: var(--bj-gold-soft);
+        transform: translateY(-5px);
+      }
+    }
+
+    &--closed,
+    &--full {
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.42;
+    }
+
+    /* Tachado diagonal: el dia cerrado se lee de un vistazo. */
+    &--closed::after {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        rgb(255 255 255 / 5%) 6px 7px
+      );
+      border-radius: var(--bj-radius-lg);
+      content: '';
+      pointer-events: none;
+    }
+
+    &--skeleton {
+      height: 122px;
+      background: linear-gradient(
+        100deg,
+        var(--bj-surface) 30%,
+        var(--bj-surface-raised) 50%,
+        var(--bj-surface) 70%
+      );
+      background-size: 220% 100%;
+      box-shadow: none;
+      animation: bj-shimmer 1.3s ease-in-out infinite;
+    }
+  }
+
+  &__month {
+    position: absolute;
+    top: -1px;
+    right: var(--bj-sp-2);
+    color: var(--bj-gold);
+    font-size: var(--bj-text-2xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__weekday {
+    color: var(--bj-text-muted);
+    font-size: var(--bj-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  &__number {
+    color: var(--bj-text);
+    font-family: var(--bj-font-display);
+    font-size: 2.125rem;
+    line-height: 0.92;
+  }
+
+  &__meter {
+    width: 38px;
+    height: 4px;
+    overflow: hidden;
+    background: var(--bj-border);
+    border-radius: var(--bj-radius-pill);
+  }
+
+  &__meter-fill {
+    display: block;
+    height: 100%;
+    background: var(--bj-gold);
+    border-radius: inherit;
+    transition: width var(--bj-transition);
+  }
+
+  &__hint {
+    color: var(--bj-text-faint);
+    font-size: var(--bj-text-2xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @include tablet-up {
+    margin-inline: 0;
+
+    &__track {
+      padding-inline: 0;
+    }
+
+    &__month-header {
+      margin-inline: 0;
+    }
+  }
+}
